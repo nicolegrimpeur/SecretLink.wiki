@@ -1,22 +1,18 @@
 # SecretLink
 
-- [[Home|Home]]
-- **Démarrage**
-    - [[Installation|installation]]
-    - [[Architecture|architecture]]
-    - [[Base de données|database]]
-- **Guide Front-end**
-    - [[Front-end (Angular/Ionic)|front]]
-- **API**
-    - [[Référence API|api]]
-        - [[Authentification|api#-authentification]]
-        - [[Utilisateurs|api#-utilisateurs]]
-        - [[Tokens personnels (PAT)|api#-tokens-personnels-pat]]
-        - [[Liens secrets|api#-liens-secrets]]
-        - [[Audits|api#-audits]]
-        - [[Codes d’erreur|api#codes-derreur]]
+- [[Home|🏠 Accueil]]
+
+- **Vue d'ensemble**
+    - [[Home|Présentation générale]]
+    - [[Exemples d'utilisation|Exemples d'utilisation]]
+
+- **Architecture technique**
+    - [[Base de données|Modèle de données]]
+    - [[Front-end|Front-end (Angular + Ionic)]]
+    - [[API|API & endpoints]]
+
 - **Sécurité**
-    - [[Sécurité & conformité|security]]
+    - [[Sécurité et conformité|Sécurité & conformité]]
 
 ---
 
