@@ -78,7 +78,7 @@ Erreur spécifique : `401 INVALID_CURRENT_PASSWORD` sur `/password` - la session
 { "label": "import-rh", "scopes": ["links:read", "links:write"] }
 ```
 
-- `label` facultatif (vide → `null`).
+- `label` facultatif, 128 caractères au plus : vide → `null`, plus long → `400`.
 - `scopes` parmi `links:read`, `links:write`, `links:delete` ; absent ou vide → les trois. Scope inconnu → `400`.
 
 **201** :
