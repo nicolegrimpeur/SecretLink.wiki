@@ -21,7 +21,7 @@ SPA Angular (composants standalone) + Ionic, dans `client/`. Servie par nginx so
 
 | Route | Accès | Page |
 |---|---|---|
-| `/home` | public | accueil, lien anonyme |
+| `/` | public | accueil, lien anonyme |
 | `/redeem/:token` | public | ouverture d'un lien |
 | `/auth` | invités (`guestGuard` renvoie un connecté vers `/dashboard`) | connexion, inscription |
 | `/legal`, `/privacy` | public | contenu |
@@ -29,7 +29,9 @@ SPA Angular (composants standalone) + Ionic, dans `client/`. Servie par nginx so
 | `/links` | connecté | création, import CSV, statut (`?tab=status`) |
 | `/account` | connecté | mot de passe, PAT, codes de récupération, purge, suppression |
 
-Toute autre route redirige vers `/home`. Le `LayoutComponent` encadre toutes les pages (en-tête, menu, bandeau cookies).
+Toute autre route affiche la page « introuvable » (`NotFoundPage`), servie en `404` par nginx. Une route ajoutée doit aussi l'être dans `client/nginx/nginx.conf` (voir [[Architecture]]). Le `LayoutComponent` encadre toutes les pages (en-tête, menu, bandeau cookies).
+
+**Référencement** : `index.html` porte la description et les balises Open Graph de l'accueil. Chaque route peut définir `title` (suffixé par « - SecretLink ») et `data.description` ; `PageMetaStrategy` (`shared/services/page-meta.ts`) les applique, avec repli sur les valeurs d'`index.html`.
 
 ## Parcours sensibles
 

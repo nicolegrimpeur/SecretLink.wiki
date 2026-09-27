@@ -29,7 +29,9 @@ Internet → reverse proxy → client (nginx) ─┬─ /       → fichiers sta
 - Résolution DNS Docker à chaque requête (`resolver 127.0.0.11`) : un redéploiement du serveur ne provoque pas de `502`.
 - `client_max_body_size 1m`, aligné sur le parseur JSON du serveur.
 - En-têtes de sécurité (`security-headers.conf`) inclus sur chaque `location` statique, **jamais sur `/api`** (helmet s'en charge).
-- `robots.txt` servi par nginx ; toute autre route renvoie `index.html` (repli SPA).
+- `robots.txt` servi par nginx : pages publiques autorisées, API, `/redeem/` et pages connectées interdites.
+- Repli SPA sur la **liste des routes Angular** (à tenir alignée sur `app.routes.ts`) : elles reçoivent `index.html` en `200`. Toute autre URL reçoit `index.html` en `404` (vrai 404 pour les moteurs, page « introuvable » pour l'utilisateur).
+- Pages publiques (`/`, `/auth`, `/legal`, `/privacy`) : en-tête `Link: <…>; rel="canonical"` construit depuis l'hôte de la requête, sans paramètres.
 
 ## Serveur (`server/src/`)
 
