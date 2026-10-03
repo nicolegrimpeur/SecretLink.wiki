@@ -38,7 +38,7 @@ Boucles de développement : `npm --prefix server run test:watch`, `npm --prefix 
 
 ## Unitaire (client)
 
-Builder `@angular/build:unit-test` avec Vitest ; aucun fichier d'amorçage. `client/vitest.config.ts` ne sert qu'à faire résoudre Ionic par Vite (import de répertoire refusé par Node).
+Builder `@angular/build:unit-test` avec Vitest ; aucun fichier d'amorçage. `client/vitest.config.mts` ne sert qu'à faire résoudre Ionic par Vite (import de répertoire refusé par Node).
 
 ## End-to-end
 
