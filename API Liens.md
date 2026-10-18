@@ -41,7 +41,7 @@ Tableau de 1 à 1000 éléments :
 | Champ | Contrainte |
 |---|---|
 | `item_id` | 1 à 320 caractères, **votre** identifiant, unique parmi vos liens actifs |
-| `secret` | 1 à 4096 caractères |
+| `secret` | 1 à 4096 caractères. Pour un secret chiffré côté client (`enc:…`, avec `passphrase_hash`), la limite porte sur le clair : le payload peut atteindre 16 454 caractères |
 | `ttl_days` | 0 à 365, décimales acceptées ; **absent ou 0 = sans expiration** |
 | `passphrase_hash` | facultatif, SHA-256 hexadécimal minuscule de la passphrase (voir [[Sécurité et conformité]]) |
 

@@ -2,7 +2,7 @@
 
 ## Partager un secret sans compte
 
-Sur la page d'accueil, saisir le secret (64 caractères au plus) et cliquer sur **Créer**. Le lien obtenu est valable **7 jours** et ne peut être ouvert qu'une fois.
+Sur la page d'accueil, saisir le secret (64 caractères au plus : au-delà, le texte est conservé mais la création est bloquée) et cliquer sur **Créer**. Le lien obtenu est valable **7 jours** et ne peut être ouvert qu'une fois.
 
 ## Créer un compte
 
