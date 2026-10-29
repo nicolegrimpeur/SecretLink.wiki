@@ -63,6 +63,20 @@ docker compose up -d
 
 Les migrations s'appliquent seules au démarrage. Revenir en arrière consiste à remettre la version précédente ; une migration déjà appliquée n'est toutefois pas annulée.
 
+### Changement de version de MySQL
+
+La version de MySQL est fixée dans `deploy/docker-compose.db.yml` et suit donc le dépôt. Au premier démarrage sur une série plus récente, MySQL met à niveau le volume en place (quelques secondes, visible dans `docker compose logs db`). **Cette mise à niveau est irréversible** : l'ancienne image ne relit plus le volume.
+
+- Faire un `mysqldump` juste avant (voir [Sauvegarde](#sauvegarde)) : c'est le seul retour arrière possible.
+- Ne pas sauter de série LTS : passer par chacune.
+
 ## Sauvegarde
 
 À sauvegarder : le volume `secretlink-db-data` (ou un `mysqldump` de la base `secretLink`) **et** `deploy/.env`. L'un sans l'autre ne permet pas de restaurer les secrets.
+
+```bash
+docker compose exec -T db sh -c 'mysqldump --single-transaction --set-gtid-purged=OFF --no-tablespaces \
+  --loose-skip-masking-policies -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" secretLink' > secretlink-$(date +%F).sql
+```
+
+Les options évitent les privilèges globaux que le compte applicatif n'a pas. Restauration : `docker compose exec -T db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" secretLink' < secretlink-AAAA-MM-JJ.sql`.
