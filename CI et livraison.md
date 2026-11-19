@@ -86,8 +86,15 @@ Hors ruleset :
 | npm `server` | hebdomadaire | mineures et correctifs ensemble |
 | npm `client` | hebdomadaire | Angular, Ionic, puis mineures et correctifs |
 | npm `e2e` | mensuel | - |
-| GitHub Actions, images Docker | mensuel | - |
+| GitHub Actions | mensuel | - |
+| images Docker : Dockerfiles, fichiers Compose de `deploy/` | mensuel | - |
 
 Ignorés côté client, car à faire à la main avec `ng update` : les majeures d'Angular et d'Ionic, et les versions de TypeScript et Vitest hors des bornes d'Angular. Ces bornes se lisent dans `client/node_modules/@angular/build/package.json` (`peerDependencies`).
+
+Images Docker : les versions sont fixées ; seuls les correctifs sont proposés pour nginx et MySQL.
+
+- **nginx** : la stable suivante (mineure paire, une par an) se fait à la main ; les mineures impaires sont la branche mainline.
+- **MySQL** : rester sur la série LTS. Toute autre version (Innovation, LTS suivante) met à niveau le volume sans retour possible, voir [[Auto-hébergement]].
+- **Node** : non suivi. Sa majeure se change à la main, ensemble dans `.nvmrc`, les `ARG NODE_VERSION` des Dockerfiles et les `engines` des `package.json`.
 
 ⚠️ Une PR qui monte un paquet listé dans `allowScripts` échoue au `npm ci` tant que l'approbation n'est pas mise à jour dans la même PR (voir [[Développement local]]).
