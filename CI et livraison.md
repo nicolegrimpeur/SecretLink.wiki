@@ -52,12 +52,12 @@ Le regroupement dépend des **labels posés sur les PR** (`.github/release.yml`)
 | Nouveautés | `feature`, `enhancement` |
 | Corrections | `bug`, `fix` |
 | Sécurité | `security` |
+| Dépendances | `dependencies` |
 | Serveur / Client / Extension | `server` / `client` / `extension` |
 | Tests et CI | `ci`, `tests` |
-| Dépendances | `dependencies` |
 | Autres | tout le reste, y compris sans label |
 
-`ignore-for-release` exclut une PR des notes. Les PR de Dependabot en sont exclues.
+`ignore-for-release` exclut une PR des notes. Les PR de Dependabot (et de tout bot) en sont exclues, description comprise. GitHub limite le corps d'une release à 125 000 caractères : au-delà d'un budget, une description de PR est remplacée par un lien vers la PR.
 
 ## Protection de `master` et réglages GitHub
 
